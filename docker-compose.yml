@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17.5
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pg:/var/lib/postgresql/data"]
+  mongo:
+    image: mongo:8.0.12
+    ports: ["127.0.0.1:57017:27017"]
+    volumes: ["mongo:/data/db"]
+volumes:
+  pg:
+  mongo:
