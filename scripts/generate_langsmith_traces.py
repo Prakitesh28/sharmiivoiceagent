@@ -36,6 +36,7 @@ def main() -> int:
     from backend.database import seed
 
     client_kwargs = {}
+    client_kwargs["api_key"] = ls_key
     if workspace_id:
         client_kwargs["workspace_id"] = workspace_id
     client = Client(**client_kwargs)
