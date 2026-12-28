@@ -611,6 +611,12 @@ tr.clickable:hover td {
   color: #7f1d1d;
 }
 
+.btn-muted-active {
+  background: var(--warning-soft);
+  border-color: #f2c46d;
+  color: #7a4b00;
+}
+
 .architecture-panel {
   overflow: hidden;
 }

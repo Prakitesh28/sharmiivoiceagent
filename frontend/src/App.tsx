@@ -165,6 +165,27 @@ export default function App() {
     setSession(null);
   };
 
+  const handleToggleVoiceMode = () => {
+    setVoiceMode((enabled) => {
+      const nextEnabled = !enabled;
+      if (!nextEnabled && typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      return nextEnabled;
+    });
+    setVoiceNotice(null);
+  };
+
+  const handleToggleTts = () => {
+    setTtsMuted((muted) => {
+      const nextMuted = !muted;
+      if (nextMuted && typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      return nextMuted;
+    });
+  };
+
   const handleToggleMic = async () => {
     const win = window as any;
     const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
@@ -377,13 +398,18 @@ export default function App() {
               <div className="control-row">
                 <button
                   className="btn btn-sm"
-                  onClick={() => setVoiceMode((v) => !v)}
+                  onClick={handleToggleVoiceMode}
                   title="Toggle Browser Web Speech API mode"
                 >
                   {voiceMode ? "Switch to Text Mode" : "Enable Browser Voice"}
                 </button>
                 {voiceMode && (
-                  <button className="btn btn-sm" onClick={() => setTtsMuted((x) => !x)}>
+                    <button
+                      className={ttsMuted ? "btn btn-sm btn-muted-active" : "btn btn-sm"}
+                      onClick={handleToggleTts}
+                      aria-pressed={ttsMuted}
+                      title={ttsMuted ? "Turn text-to-speech back on" : "Mute text-to-speech playback"}
+                    >
                     {ttsMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
                     {ttsMuted ? "Unmute TTS" : "Mute TTS"}
                   </button>
