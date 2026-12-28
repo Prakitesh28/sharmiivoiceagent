@@ -200,9 +200,7 @@ ruff check backend tests scripts
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Detailed multi-agent, database, and RAG architecture
 - [docs/TEST_CASE_RESULTS.md](docs/TEST_CASE_RESULTS.md) — Observed end-to-end results for all 8 official assignment test cases
 - [docs/LANGSMITH_TRACES.md](docs/LANGSMITH_TRACES.md) — Instructions & script to capture the 2 LangSmith traces
-- [docs/TESTING.md](docs/TESTING.md) — Test matrix and verification commands
 - [docs/ASSIGNMENT_CHECKLIST.md](docs/ASSIGNMENT_CHECKLIST.md) — Requirement-to-implementation traceability matrix
-- [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) — 20-minute review prep + 25 codebase-grounded Q&As
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) — Exact 3-minute demo video script
 - [data/finetuning_samples.jsonl](data/finetuning_samples.jsonl) — 10 JSONL samples mapping Hindi/Hinglish/English replies to `CustomerTurnAnalysis` JSON
 
