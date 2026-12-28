@@ -222,6 +222,20 @@ export const ObservabilityTab: React.FC<Props> = ({ observability, onRefresh }) 
           </div>
         </div>
       </div>
+
+      <div className="panel architecture-panel">
+        <div className="panel-header">
+          <h2 className="panel-title">
+            <Workflow size={16} /> System flow
+          </h2>
+          <span className="pill">Code map</span>
+        </div>
+        <img
+          className="architecture-diagram"
+          src="/architecture-flow.svg"
+          alt="Architecture flow from React dashboard through FastAPI and LangGraph agents to PostgreSQL, MongoDB, RAG, and the inspector"
+        />
+      </div>
     </div>
   );
 };

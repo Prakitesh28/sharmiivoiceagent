@@ -611,6 +611,19 @@ tr.clickable:hover td {
   color: #7f1d1d;
 }
 
+.architecture-panel {
+  overflow: hidden;
+}
+
+.architecture-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #f7f9fc;
+}
+
 .two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
