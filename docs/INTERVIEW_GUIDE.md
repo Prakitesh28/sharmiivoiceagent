@@ -11,7 +11,7 @@
    Confirming a repair call isn't a single prompt-response—it is stateful, cyclic, and branch-heavy. A customer might press `1`, then ask a pricing question (RAG), then change their mind (*"Actually, I won't be home"*), triggering cancellation and waitlist promotion. LangGraph's `StateGraph` gives explicit typed state (`CallState`), deterministic conditional routing (`route_after_calling`, `route_after_decision`), loop control (`MAX_RECURSION_LIMIT = 12`), and guaranteed termination at `persist -> END`.
 
 2. **LangChain vs. LangGraph**  
-   **LangChain** handles model abstractions (`ChatGoogleGenerativeAI`), structured Pydantic extraction (`with_structured_output(CustomerTurnAnalysis)`), text splitting (`RecursiveCharacterTextSplitter`), and `@tool` definitions in [backend/tools.py](file:///c:/Users/Prakitesh/New%20folder%20(9)/sharmiivoiceagent/backend/tools.py). **LangGraph** orchestrates the multi-agent state machine (`calling_agent`, `detail_verification_agent`, `decision_agent`, `human_handoff`, `persist`) and conditional edges in [backend/agent.py](file:///c:/Users/Prakitesh/New%20folder%20(9)/sharmiivoiceagent/backend/agent.py).
+   **LangChain** handles model abstractions (`ChatGoogleGenerativeAI`), structured Pydantic extraction (`with_structured_output(CustomerTurnAnalysis)`), text splitting (`RecursiveCharacterTextSplitter`), and `@tool` definitions in [backend/tools.py](../backend/tools.py). **LangGraph** orchestrates the multi-agent state machine (`calling_agent`, `detail_verification_agent`, `decision_agent`, `human_handoff`, `persist`) and conditional edges in [backend/agent.py](../backend/agent.py).
 
 3. **How Agents Communicate**  
    Agents communicate by reading from and returning partial updates to the shared `CallState` dictionary (`session_id`, `booking`, `detected_intent`, `retrieved_documents`, `extracted_details`, `proposed_appointment_slot`, `human_escalated`, `graph_transitions`, `tool_calls`).
@@ -39,7 +39,7 @@
    `App.tsx` calls `POST /api/calls/start` -> `backend/main.py` calls `start_call_session(booking_id)` -> `COMPILED_GRAPH.invoke` enters `calling_agent_node` -> `get_booking_details` reads PostgreSQL -> checks `opted_out` -> generates greeting with `"Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."` -> `persist_node` saves `Call` in PostgreSQL and syncs the document to MongoDB.
 
 2. **How does `one_active_visit` work in PostgreSQL?**  
-   In [backend/database.py](file:///c:/Users/Prakitesh/New%20folder%20(9)/sharmiivoiceagent/backend/database.py), `Index("one_active_visit", Booking.slot, unique=True, postgresql_where=Booking.status != "CANCELLED")` enforces uniqueness on `bookings.slot` only for active visits. Cancelled bookings don't block the slot, allowing waitlist promotion into that same slot.
+   In [backend/database.py](../backend/database.py), `Index("one_active_visit", Booking.slot, unique=True, postgresql_where=Booking.status != "CANCELLED")` enforces uniqueness on `bookings.slot` only for active visits. Cancelled bookings don't block the slot, allowing waitlist promotion into that same slot.
 
 3. **What happens if MongoDB goes down mid-call?**  
    `persist_node` calls `save_conversation`, which writes `Call(state=..., dirty=True)` inside PostgreSQL first, then calls `sync(session_id)`. If `mongo.replace_one` raises `PyMongoError`, `sync()` logs `mongo_pending`, leaves `dirty=True`, and the booking transaction still succeeds. On recovery, `retry_pending_syncs()` replays pending documents.
@@ -57,7 +57,7 @@
    In `seed()`, tomorrow's `10:00`, `12:00`, and `14:00` slots are occupied across all 3 technicians (`Ravi Kumar`, `Neha Singh`, `Arjun Das`), while `16:00` (Neha/Arjun) and `18:00` (all 3) are open. Asking for `2 PM` causes `check_technician_availability` to return `is_available=False`, so `decision_agent_node` preserves the original booking and lists open slots from `get_available_slots`.
 
 8. **How does your RAG system work without external paid vector DBs?**  
-   `KnowledgeBaseRAG` in [backend/rag.py](file:///c:/Users/Prakitesh/New%20folder%20(9)/sharmiivoiceagent/backend/rag.py) chunks `knowledge_base/*.md` with `RecursiveCharacterTextSplitter`, builds word-bigram and character-ngram TF-IDF matrices via `scikit-learn` with multilingual Hindi/Hinglish alias expansion, and optionally blends Gemini embeddings when `GEMINI_API_KEY` is configured.
+   `KnowledgeBaseRAG` in [backend/rag.py](../backend/rag.py) chunks `knowledge_base/*.md` with `RecursiveCharacterTextSplitter`, builds word-bigram and character-ngram TF-IDF matrices via `scikit-learn` with multilingual Hindi/Hinglish alias expansion, and optionally blends Gemini embeddings when `GEMINI_API_KEY` is configured.
 
 9. **Why didn't you put repair prices in `faq_and_pricing.md`?**  
    We intentionally included the ₹299 diagnostic inspection fee while explicitly documenting that exact repair costs require on-site inspection. That ensures Case 7 (*"How much will the repair cost?"*) grounds its answer in retrieved evidence, refuses to hallucinate a quote, and escalates to a human.

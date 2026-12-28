@@ -1153,9 +1153,9 @@ def decision_agent_node(state: CallState, config: RunnableConfig) -> dict[str, A
             promo_note = f" Waitlisted customer {waitlist_promoted['customer_name']} was promoted into the freed slot."
         reply = _reply_text(
             lang,
-            f"Your {booking['service']} visit (#{booking_id}) has been cancelled.{promo_note}",
-            f"आपकी {booking['service']} विज़िट (#{booking_id}) रद्द कर दी गई है।{promo_note}",
-            f"Aapki {booking['service']} visit (#{booking_id}) cancel kar di gayi hai.{promo_note}",
+            f"Your {booking['service']} visit (#{booking_id}) has been cancelled.",
+            f"आपकी {booking['service']} विज़िट (#{booking_id}) रद्द कर दी गई है।",
+            f"Aapki {booking['service']} visit (#{booking_id}) cancel kar di gayi hai.",
         )
         return _finish(reply, booking["status"], "completed", reason + promo_note)
 

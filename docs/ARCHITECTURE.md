@@ -36,7 +36,7 @@ stateDiagram-v2
 ```
 
 ### Node Responsibilities
-1. **`calling_agent`** ([backend/agent.py](file:///c:/Users/Prakitesh/New%20folder%20(9)/sharmiivoiceagent/backend/agent.py)):
+1. **`calling_agent`** ([backend/agent.py](../backend/agent.py)):
    - Fetches booking context via `get_booking_details` and enforces `customers.opted_out` before initiating outreach.
    - Prompts customer: *"Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."*
    - Classifies subsequent turns using `ChatGoogleGenerativeAI.with_structured_output(CustomerTurnAnalysis)` when `GEMINI_API_KEY` is configured, or deterministic multilingual fallback otherwise.

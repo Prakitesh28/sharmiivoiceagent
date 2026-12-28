@@ -51,12 +51,12 @@
       "customer_name": "Isha Jain",
       "service": "AC repair",
       "slot_id": 10,
-      "slot_label": "2026-12-29 04:00 PM",
+      "slot_label": "2026-12-30 04:00 PM",
       "technician": "Ravi Kumar"
     },
     "rag_citations": [],
     "one_line_reason": "Customer reversed earlier confirmation (will not be home); cancelled booking and checked waitlist. Waitlisted customer Isha Jain was promoted into the freed slot.",
-    "agent_reply": "Your AC repair visit (#1) has been cancelled. Waitlisted customer Isha Jain was promoted into the freed slot."
+    "agent_reply": "Your AC repair visit (#1) has been cancelled."
   },
   {
     "case": 4,
@@ -77,7 +77,7 @@
       "knowledge_base/customer_preparation.md (Technician Team & Scheduling)"
     ],
     "one_line_reason": "Time preference was ambiguous; asked customer to choose from exact open slots.",
-    "agent_reply": "Could you pick a specific slot so I can lock it for you? Available options: 2026-12-29 at 4:00 PM (Neha Singh), 2026-12-29 at 4:00 PM (Arjun Das), 2026-12-29 at 6:00 PM (Ravi Kumar)."
+    "agent_reply": "Could you pick a specific slot so I can lock it for you? Available options: 2026-12-30 at 4:00 PM (Neha Singh), 2026-12-30 at 4:00 PM (Arjun Das), 2026-12-30 at 6:00 PM (Ravi Kumar)."
   },
   {
     "case": 5,
@@ -99,7 +99,7 @@
       "knowledge_base/appointment_policies.md (Confirmation Policy)"
     ],
     "one_line_reason": "Requested slot (14:00) is full; preserved original booking and offered alternatives.",
-    "agent_reply": "Sorry, all technicians are booked at 14:00 on 2026-12-29. Your original 4:00 PM slot is still preserved. Open slots: 2026-12-29 at 4:00 PM (Neha Singh), 2026-12-29 at 4:00 PM (Arjun Das), 2026-12-29 at 6:00 PM (Ravi Kumar), 2026-12-29 at 6:00 PM (Neha Singh). Which one would you prefer?"
+    "agent_reply": "Sorry, all technicians are booked at 14:00 on 2026-12-30. Your original 4:00 PM slot is still preserved. Open slots: 2026-12-30 at 4:00 PM (Neha Singh), 2026-12-30 at 4:00 PM (Arjun Das), 2026-12-30 at 6:00 PM (Ravi Kumar), 2026-12-30 at 6:00 PM (Neha Singh). Which one would you prefer?"
   },
   {
     "case": 6,

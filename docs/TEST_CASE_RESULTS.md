@@ -36,9 +36,9 @@ Generated directly from end-to-end execution of `backend/agent.py` (LangGraph) a
 - **Customer Input(s):** `1 -> Actually, I will not be home`
 - **Detected Intent:** `cancel`
 - **Final Booking Status:** `CANCELLED` | **Human Escalated:** `False` | **Opted Out:** `False`
-- **Waitlist Promotion:** {"waitlist_id": 1, "new_booking_id": 13, "customer_id": 11, "customer_name": "Isha Jain", "service": "AC repair", "slot_id": 10, "slot_label": "2026-12-29 04:00 PM", "technician": "Ravi Kumar"}
+- **Waitlist Promotion:** {"waitlist_id": 1, "new_booking_id": 13, "customer_id": 11, "customer_name": "Isha Jain", "service": "AC repair", "slot_id": 10, "slot_label": "2026-12-30 04:00 PM", "technician": "Ravi Kumar"}
 - **One-Line Reason:** Customer reversed earlier confirmation (will not be home); cancelled booking and checked waitlist. Waitlisted customer Isha Jain was promoted into the freed slot.
-- **Agent Reply:** Your AC repair visit (#1) has been cancelled. Waitlisted customer Isha Jain was promoted into the freed slot.
+- **Agent Reply:** Your AC repair visit (#1) has been cancelled.
 
 ### Case 4: Says "Come sometime after lunch, maybe"
 - **Booking ID:** `#3`
@@ -47,7 +47,7 @@ Generated directly from end-to-end execution of `backend/agent.py` (LangGraph) a
 - **Final Booking Status:** `PENDING` | **Human Escalated:** `False` | **Opted Out:** `False`
 - **RAG Citations:** knowledge_base/faq_and_pricing.md (Warranty & Service Hours), knowledge_base/appointment_policies.md (Rescheduling Policy), knowledge_base/customer_preparation.md (Technician Team & Scheduling)
 - **One-Line Reason:** Time preference was ambiguous; asked customer to choose from exact open slots.
-- **Agent Reply:** Could you pick a specific slot so I can lock it for you? Available options: 2026-12-29 at 4:00 PM (Neha Singh), 2026-12-29 at 4:00 PM (Arjun Das), 2026-12-29 at 6:00 PM (Ravi Kumar).
+- **Agent Reply:** Could you pick a specific slot so I can lock it for you? Available options: 2026-12-30 at 4:00 PM (Neha Singh), 2026-12-30 at 4:00 PM (Arjun Das), 2026-12-30 at 6:00 PM (Ravi Kumar).
 
 ### Case 5: Asks for a slot that is already full (tomorrow 2 PM)
 - **Booking ID:** `#1`
@@ -56,7 +56,7 @@ Generated directly from end-to-end execution of `backend/agent.py` (LangGraph) a
 - **Final Booking Status:** `PENDING` | **Human Escalated:** `False` | **Opted Out:** `False`
 - **RAG Citations:** knowledge_base/appointment_policies.md (Rescheduling Policy), knowledge_base/customer_preparation.md (Technician Team & Scheduling), knowledge_base/appointment_policies.md (Confirmation Policy)
 - **One-Line Reason:** Requested slot (14:00) is full; preserved original booking and offered alternatives.
-- **Agent Reply:** Sorry, all technicians are booked at 14:00 on 2026-12-29. Your original 4:00 PM slot is still preserved. Open slots: 2026-12-29 at 4:00 PM (Neha Singh), 2026-12-29 at 4:00 PM (Arjun Das), 2026-12-29 at 6:00 PM (Ravi Kumar), 2026-12-29 at 6:00 PM (Neha Singh). Which one would you prefer?
+- **Agent Reply:** Sorry, all technicians are booked at 14:00 on 2026-12-30. Your original 4:00 PM slot is still preserved. Open slots: 2026-12-30 at 4:00 PM (Neha Singh), 2026-12-30 at 4:00 PM (Arjun Das), 2026-12-30 at 6:00 PM (Ravi Kumar), 2026-12-30 at 6:00 PM (Neha Singh). Which one would you prefer?
 
 ### Case 6: Reports a burning smell from the appliance
 - **Booking ID:** `#4`

@@ -81,6 +81,7 @@ def test_case_3_presses_1_then_not_home_cancels_and_promotes_waitlist():
     t2 = send_call_turn(s["session_id"], "Actually, I will not be home")
     assert t2["detected_intent"] == "cancel"
     assert t2["final_booking_outcome"] == "CANCELLED"
+    assert "Isha Jain" not in t2["assistant_reply"]
     assert t2["waitlist_promoted"] is not None
     assert t2["waitlist_promoted"]["customer_name"] == "Isha Jain"
 
@@ -302,3 +303,31 @@ def test_api_endpoints_and_schedule_sql():
 
         obs = client.get("/api/observability").json()
         assert obs["mongo_sessions"]["count"] >= 1
+
+def test_two_customers_request_same_open_slot():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    gate = Barrier(2)
+    original = {i: get_booking_details.invoke({"booking_id": i})["booking"]["slot"] for i in (1, 2)}
+    target = 11  # First unoccupied technician slot in the demo seed
+
+    def reserve(booking_id):
+        gate.wait(timeout=5)
+        return reschedule_appointment.invoke({
+            "booking_id": booking_id, "new_slot_id": target,
+            "session_id": f"race-{booking_id}", "reason": "Customer requested the open slot",
+        })
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = dict(zip(original, pool.map(reserve, original), strict=True))
+
+    assert sum(result["ok"] for result in outcomes.values()) == 1
+    with Session() as db:
+        for booking_id, result in outcomes.items():
+            booking = db.get(Booking, booking_id)
+            if result["ok"]:
+                assert booking.slot == target and booking.status == "RESCHEDULED"
+            else:
+                assert result["conflict"] and booking.slot == original[booking_id]
+                assert booking.status == "PENDING"

@@ -1,5 +1,7 @@
 # Shramii Voice AI Agent
 
+> **Review the assignment** ? [Eight observed outcomes](docs/TEST_CASE_RESULTS.md) ? [Platform integration](docs/INTEGRATION_DESIGN.md) ? [Ten training examples](data/finetuning_samples.jsonl). The latest local run passed 16 integration tests, including two simultaneous requests for one technician slot. The demo recording and shared LangSmith traces are pending.
+
 **Author:** Prakitesh Bakshi  
 **Role Target:** Shramii AI/ML Engineer Intern Technical Assignment  
 **Repository:** `sharmiivoiceagent`
@@ -203,6 +205,10 @@ ruff check backend tests scripts
 - [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) — 20-minute review prep + 25 codebase-grounded Q&As
 - [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) — Exact 3-minute demo video script
 - [data/finetuning_samples.jsonl](data/finetuning_samples.jsonl) — 10 JSONL samples mapping Hindi/Hinglish/English replies to `CustomerTurnAnalysis` JSON
+
+### Submission package
+
+Submit this GitHub repository URL, a three-minute screen recording, and two shareable LangSmith trace URLs. The recording script is in `docs/DEMO_SCRIPT.md`; trace setup is in `docs/LANGSMITH_TRACES.md`. Do not describe the current local evaluation as a live Gemini run. Upload the actual video to the destination requested by Shramii and include its view link alongside the repository and trace links.
 
 ---
 
