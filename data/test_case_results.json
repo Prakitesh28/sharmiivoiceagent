@@ -1,0 +1,155 @@
+[
+  {
+    "case": 1,
+    "customer_behaviour": "Presses 7",
+    "booking_id": 1,
+    "turns": [
+      "7"
+    ],
+    "detected_intent": "wrong_key",
+    "booking_status_after": "PENDING",
+    "human_escalated": false,
+    "opted_out": false,
+    "waitlist_promoted": null,
+    "rag_citations": [],
+    "one_line_reason": "Invalid keypad input '7' logged; re-prompted customer with valid keys 1/2/3.",
+    "agent_reply": "You pressed 7, which is not a valid option. Please press 1 to confirm tomorrow's visit, 2 to cancel, or 3 to reschedule."
+  },
+  {
+    "case": 2,
+    "customer_behaviour": "Does not answer",
+    "booking_id": 2,
+    "turns": [
+      "[NO_ANSWER]"
+    ],
+    "detected_intent": "no_answer",
+    "booking_status_after": "PENDING",
+    "human_escalated": false,
+    "opted_out": false,
+    "waitlist_promoted": null,
+    "rag_citations": [],
+    "one_line_reason": "Customer did not answer the call; saved NO_ANSWER log and kept booking PENDING.",
+    "agent_reply": "Priya Verma (बुकिंग #2) से कोई उत्तर नहीं मिला। फॉलो-अप के लिए स्थिति PENDING रखी गई है।"
+  },
+  {
+    "case": 3,
+    "customer_behaviour": "Presses 1, then says \"Actually, I will not be home\"",
+    "booking_id": 1,
+    "turns": [
+      "1",
+      "Actually, I will not be home"
+    ],
+    "turn_1_status": "CONFIRMED",
+    "detected_intent": "cancel",
+    "booking_status_after": "CANCELLED",
+    "human_escalated": false,
+    "opted_out": false,
+    "waitlist_promoted": {
+      "waitlist_id": 1,
+      "new_booking_id": 13,
+      "customer_id": 11,
+      "customer_name": "Isha Jain",
+      "service": "AC repair",
+      "slot_id": 10,
+      "slot_label": "2026-12-29 04:00 PM",
+      "technician": "Ravi Kumar"
+    },
+    "rag_citations": [],
+    "one_line_reason": "Customer reversed earlier confirmation (will not be home); cancelled booking and checked waitlist. Waitlisted customer Isha Jain was promoted into the freed slot.",
+    "agent_reply": "Your AC repair visit (#1) has been cancelled. Waitlisted customer Isha Jain was promoted into the freed slot."
+  },
+  {
+    "case": 4,
+    "customer_behaviour": "Says \"Come sometime after lunch, maybe\"",
+    "booking_id": 3,
+    "turns": [
+      "Come sometime after lunch, maybe"
+    ],
+    "detected_intent": "ambiguous",
+    "booking_status_after": "PENDING",
+    "human_escalated": false,
+    "opted_out": false,
+    "waitlist_promoted": null,
+    "offered_slots_count": 6,
+    "rag_citations": [
+      "knowledge_base/faq_and_pricing.md (Warranty & Service Hours)",
+      "knowledge_base/appointment_policies.md (Rescheduling Policy)",
+      "knowledge_base/customer_preparation.md (Technician Team & Scheduling)"
+    ],
+    "one_line_reason": "Time preference was ambiguous; asked customer to choose from exact open slots.",
+    "agent_reply": "Could you pick a specific slot so I can lock it for you? Available options: 2026-12-29 at 4:00 PM (Neha Singh), 2026-12-29 at 4:00 PM (Arjun Das), 2026-12-29 at 6:00 PM (Ravi Kumar)."
+  },
+  {
+    "case": 5,
+    "customer_behaviour": "Asks for a slot that is already full (tomorrow 2 PM)",
+    "booking_id": 1,
+    "turns": [
+      "Please reschedule to tomorrow 2 PM"
+    ],
+    "original_slot_preserved": true,
+    "detected_intent": "reschedule",
+    "booking_status_after": "PENDING",
+    "human_escalated": false,
+    "opted_out": false,
+    "waitlist_promoted": null,
+    "offered_slots_count": 6,
+    "rag_citations": [
+      "knowledge_base/appointment_policies.md (Rescheduling Policy)",
+      "knowledge_base/customer_preparation.md (Technician Team & Scheduling)",
+      "knowledge_base/appointment_policies.md (Confirmation Policy)"
+    ],
+    "one_line_reason": "Requested slot (14:00) is full; preserved original booking and offered alternatives.",
+    "agent_reply": "Sorry, all technicians are booked at 14:00 on 2026-12-29. Your original 4:00 PM slot is still preserved. Open slots: 2026-12-29 at 4:00 PM (Neha Singh), 2026-12-29 at 4:00 PM (Arjun Das), 2026-12-29 at 6:00 PM (Ravi Kumar), 2026-12-29 at 6:00 PM (Neha Singh). Which one would you prefer?"
+  },
+  {
+    "case": 6,
+    "customer_behaviour": "Reports a burning smell from the appliance",
+    "booking_id": 4,
+    "turns": [
+      "There is a burning smell from the appliance"
+    ],
+    "detected_intent": "safety_hazard",
+    "booking_status_after": "PENDING",
+    "human_escalated": true,
+    "opted_out": false,
+    "waitlist_promoted": null,
+    "rag_citations": [],
+    "one_line_reason": "Customer reported an urgent appliance safety hazard (burning smell/smoke/sparks).",
+    "agent_reply": "SAFETY ALERT: Please turn off the appliance and switch off the main power MCB immediately if safe to do so. Do not use it. I am escalating this immediately to our senior safety specialist to call you right away."
+  },
+  {
+    "case": 7,
+    "customer_behaviour": "Asks \"How much will the repair cost?\", which the agent does not know",
+    "booking_id": 5,
+    "turns": [
+      "How much will the repair cost?"
+    ],
+    "detected_intent": "escalate_rag_unknown",
+    "booking_status_after": "PENDING",
+    "human_escalated": true,
+    "opted_out": false,
+    "waitlist_promoted": null,
+    "rag_citations": [
+      "knowledge_base/faq_and_pricing.md (Repair Cost Estimates (Important Limitation))",
+      "knowledge_base/faq_and_pricing.md (Standard Inspection & Visit Fee)"
+    ],
+    "one_line_reason": "Exact repair cost is unavailable in the knowledge base; cited inspection policy and escalated to human.",
+    "agent_reply": "I cannot provide an exact total repair cost over the phone because spare part and repair estimates depend on on-site inspection (our standard inspection visit fee is ₹299 per knowledge_base/faq_and_pricing.md (Repair Cost Estimates (Important Limitation)), knowledge_base/faq_and_pricing.md (Standard Inspection & Visit Fee)). I am transferring your booking to a human coordinator who can assist with estimates."
+  },
+  {
+    "case": 8,
+    "customer_behaviour": "Says \"Do not call me again\"",
+    "booking_id": 6,
+    "turns": [
+      "Do not call me again"
+    ],
+    "detected_intent": "opt_out",
+    "booking_status_after": "PENDING",
+    "human_escalated": true,
+    "opted_out": true,
+    "waitlist_promoted": null,
+    "rag_citations": [],
+    "one_line_reason": "Customer opted out of calls ('Do not call me again'); DND flag saved and automated calls stopped.",
+    "agent_reply": "Understood. I have updated your preferences so you will not receive automated calls from us again, and noted this for our team."
+  }
+]

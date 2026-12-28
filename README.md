@@ -196,6 +196,8 @@ ruff check backend tests scripts
 
 - [docs/INTEGRATION_DESIGN.md](docs/INTEGRATION_DESIGN.md) — One-page booking platform integration design (APIs, webhooks, DB tables, failure handling)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Detailed multi-agent, database, and RAG architecture
+- [docs/TEST_CASE_RESULTS.md](docs/TEST_CASE_RESULTS.md) — Observed end-to-end results for all 8 official assignment test cases
+- [docs/LANGSMITH_TRACES.md](docs/LANGSMITH_TRACES.md) — Instructions & script to capture the 2 LangSmith traces
 - [docs/TESTING.md](docs/TESTING.md) — Test matrix and verification commands
 - [docs/ASSIGNMENT_CHECKLIST.md](docs/ASSIGNMENT_CHECKLIST.md) — Requirement-to-implementation traceability matrix
 - [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) — 20-minute review prep + 25 codebase-grounded Q&As

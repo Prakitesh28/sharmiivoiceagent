@@ -11,6 +11,17 @@ interface Props {
   onStartCallForBooking: (bookingId: number) => void;
 }
 
+const POSTGRES_SCHEMA_DDL = `customers(id PK, name, language, opted_out)
+technicians(id PK, name UNIQUE)
+technician_availability(id PK, technician FK->technicians, start TIMESTAMPTZ, UNIQUE(technician, start))
+bookings(id PK, customer FK->customers, slot FK->technician_availability, service, status, version,
+         human_escalated, escalation_reason, appliance_problem, address_landmark, preferred_time_slot)
+  -- Partial unique index: one_active_visit ON bookings(slot) WHERE status != 'CANCELLED'
+waitlist(id PK, customer FK->customers, service, day, promoted FK->bookings UNIQUE)
+calls(id PK, booking FK->bookings, rev, state JSON, dirty BOOL)
+call_responses(id PK, session FK->calls, turn, message, intent, reason, UNIQUE(session, turn))
+booking_status_history(id PK, booking FK->bookings, session FK->calls, status, old_slot, new_slot)`;
+
 export const ScheduleBookingsTab: React.FC<Props> = ({
   bookings,
   schedule,
@@ -25,6 +36,7 @@ export const ScheduleBookingsTab: React.FC<Props> = ({
     history: Array<Record<string, unknown>>;
   } | null>(null);
   const [showSql, setShowSql] = useState(false);
+  const [showSchema, setShowSchema] = useState(false);
 
   const filtered = bookings.filter((b) => {
     if (statusFilter === "ESCALATED") {
@@ -66,10 +78,20 @@ export const ScheduleBookingsTab: React.FC<Props> = ({
             <h2 className="panel-title">
               <CalendarClock size={16} /> Tomorrow&apos;s Technician Schedule ({schedule?.target_date || "..."})
             </h2>
-            <button className="btn btn-sm" onClick={() => setShowSql((s) => !s)}>
-              {showSql ? "Hide SQL Query" : "Show PostgreSQL Query"}
-            </button>
+            <div className="control-row">
+              <button className="btn btn-sm" onClick={() => setShowSchema((s) => !s)}>
+                {showSchema ? "Hide Table Schema" : "Show Table Schema"}
+              </button>
+              <button className="btn btn-sm" onClick={() => setShowSql((s) => !s)}>
+                {showSql ? "Hide SQL Query" : "Show PostgreSQL Query"}
+              </button>
+            </div>
           </div>
+          {showSchema && (
+            <pre className="code-block" style={{ marginBottom: 12 }}>
+              {POSTGRES_SCHEMA_DDL}
+            </pre>
+          )}
           {showSql && schedule?.sql && (
             <pre className="code-block" style={{ marginBottom: 12 }}>
               {schedule.sql}
