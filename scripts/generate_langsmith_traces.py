@@ -42,7 +42,7 @@ def main() -> int:
         send_call_turn(s1["session_id"], "1")
         t2 = send_call_turn(s1["session_id"], "AC is not cooling, near Metro Pillar 42 at 4 PM")
         run_ok.end(outputs={"status": t2["final_booking_outcome"], "details": t2.get("extracted_details")})
-        trace_urls.append(("Successful Confirmation + Detail Extraction", client.get_run_url(run=run_ok)))
+        trace_urls.append(("Successful Confirmation + Detail Extraction", client.get_run_url(run_id=run_ok.id)))
 
     with trace(name="shramii_trace_2_escalated_failure_case", project_name=project) as run_fail:
         s2 = start_call_session(5)
@@ -51,7 +51,7 @@ def main() -> int:
             outputs={"human_escalated": t3["human_escalated"], "reason": t3["escalation_reason"]},
             error="Escalated: exact repair cost unavailable in RAG knowledge base",
         )
-        trace_urls.append(("Escalated / Failed-Resolution Case (Case 7 Unknown Cost)", client.get_run_url(run=run_fail)))
+        trace_urls.append(("Escalated / Failed-Resolution Case", client.get_run_url(run_id=run_fail.id)))
 
     seed(reset=True)
     md_lines = [
