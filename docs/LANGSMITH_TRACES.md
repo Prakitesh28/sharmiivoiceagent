@@ -13,8 +13,9 @@ LangSmith tracing is wired into `backend/agent.py` via `COMPILED_GRAPH.invoke(..
    LANGSMITH_TRACING=true
    LANGSMITH_API_KEY=your_langsmith_api_key
    LANGSMITH_PROJECT=shramii
+   LANGSMITH_WORKSPACE_ID=your_workspace_id
    ```
-2. Run the trace capture script:
+2. Copy the workspace ID from LangSmith workspace settings into `LANGSMITH_WORKSPACE_ID`, then run the trace capture script:
    ```powershell
    .venv\Scripts\python scripts\generate_langsmith_traces.py
    ```

@@ -17,6 +17,7 @@ def main() -> int:
     ls_key = os.getenv("LANGSMITH_API_KEY", "").strip()
     ls_tracing = os.getenv("LANGSMITH_TRACING", "").strip().lower() == "true"
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    workspace_id = os.getenv("LANGSMITH_WORKSPACE_ID", "").strip()
 
     if not ls_key or not ls_tracing:
         print(
@@ -34,7 +35,10 @@ def main() -> int:
     from backend.agent import send_call_turn, start_call_session
     from backend.database import seed
 
-    client = Client()
+    client_kwargs = {}
+    if workspace_id:
+        client_kwargs["workspace_id"] = workspace_id
+    client = Client(**client_kwargs)
     project = os.getenv("LANGSMITH_PROJECT", "shramii").strip() or "shramii"
 
     seed(reset=True)
