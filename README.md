@@ -208,7 +208,7 @@ ruff check backend tests scripts
 
 ### Submission package
 
-The architecture flow is available in the app under **Observability & Tests** and as [a standalone diagram](docs/screenshots/architecture-flow.svg).
+The architecture flow and booking-platform integration diagram are available in the app under **Observability & Tests** and as [standalone diagrams](docs/screenshots/architecture-flow.svg).
 
 Submit this GitHub repository URL, a three-minute screen recording, and two shareable LangSmith trace URLs. The recording script is in `docs/DEMO_SCRIPT.md`; trace setup is in `docs/LANGSMITH_TRACES.md`. Do not describe the current local evaluation as a live Gemini run. Upload the actual video to the destination requested by Shramii and include its view link alongside the repository and trace links.
 

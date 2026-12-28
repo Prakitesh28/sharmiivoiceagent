@@ -236,6 +236,20 @@ export const ObservabilityTab: React.FC<Props> = ({ observability, onRefresh }) 
           alt="Architecture flow from React dashboard through FastAPI and LangGraph agents to PostgreSQL, MongoDB, RAG, and the inspector"
         />
       </div>
+
+      <div className="panel architecture-panel">
+        <div className="panel-header">
+          <h2 className="panel-title">
+            <Workflow size={16} /> Booking platform integration
+          </h2>
+          <span className="pill">APIs · webhooks · failure handling</span>
+        </div>
+        <img
+          className="architecture-diagram"
+          src="/integration-design.svg"
+          alt="Booking platform integration showing scheduler, voice gateway, telephony, CRM, PostgreSQL, MongoDB, and human support"
+        />
+      </div>
     </div>
   );
 };
